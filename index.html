@@ -8,11 +8,12 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100D08">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Chi tiêu">
-<link rel="apple-touch-icon" href="icon-v3-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-v3-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-v3-180.png?v=17">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-v3-192.png?v=17">
+<link rel="manifest" href="manifest.webmanifest?v=17">
+<script>try{var t=localStorage.getItem('ctcn-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%;height:100dvh;background:#F6F4EF;overflow:hidden;
@@ -34,6 +35,10 @@
     box-shadow:0 16px 36px rgba(20,18,14,.32)}
   #hint b{color:#E8C87E}
   #hint button{float:right;background:none;border:0;color:#B9B0A0;font-size:18px;cursor:pointer;padding:0 0 6px 12px}
+  .safeTop{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#F6F4EF;z-index:4;pointer-events:none}
+  html.dark .safeTop{background:#100D08}
+  html.dark,html.dark body,html.dark #app,html.dark #splash{background:#100D08}
+  html.dark .nm{color:#F2EDE3}
   @media (prefers-color-scheme:dark){
     html,body,#app,#splash{background:#100D08}
     .nm{color:#F2EDE3}
@@ -41,8 +46,9 @@
 </style>
 </head>
 <body>
+<div class="safeTop"></div>
 <iframe id="app" title="Chi tiêu"
-  src="https://script.google.com/macros/s/AKfycbzHa_EjJKBU19Zguit6f59v995BuANcir5vApRF_SqBVyiPuGp10mhw2tLVuATpmQbEXQ/exec"
+  src="https://script.google.com/macros/s/AKfycbzHa_EjJKBU19Zguit6f59v995BuANcir5vApRF_SqBVyiPuGp10mhw2tLVuATpmQbEXQ/exec?v=17"
   allow="clipboard-write"></iframe>
 
 <div id="splash">
@@ -113,6 +119,9 @@
     } else if(d.type==='ctcn-token-clear'){
       try{ localStorage.removeItem('ctcn-token'); }catch(err){}
       ckDel('ctcn-token');
+    } else if(d.type==='ctcn-theme'){
+      try{ localStorage.setItem('ctcn-theme',d.theme); }catch(err){}
+      document.documentElement.classList.toggle('dark',d.theme==='dark');
     } else if(d.type==='ctcn-app-ready'){
       splash.classList.add('hide');
     }
