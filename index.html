@@ -1,27 +1,30 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Chi tiêu</title>
+<meta name="description" content="Quản lý thu chi cá nhân">
+<link rel="manifest" href="manifest.webmanifest?v=18">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.google.com">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100D08">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Chi tiêu">
-<link rel="apple-touch-icon" href="icon-v3-180.png?v=17">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-v3-192.png?v=17">
-<link rel="manifest" href="manifest.webmanifest?v=17">
-<script>try{var t=localStorage.getItem('ctcn-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="apple-touch-icon" href="icon-v3-180.png?v=18">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-v3-192.png?v=18">
+<script>/* tai tho trang boc cung tong tuyet doi voi app (nhu VTM v709) */
+(function(){try{var t=localStorage.getItem('ctcn-theme');var d=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.removeAttribute('media');m.setAttribute('content',d?'#100D08':'#F6F4EF');});}catch(e){}})();</script>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;height:100%;height:100dvh;background:#F6F4EF;overflow:hidden;
-    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;touch-action:manipulation}
-  #app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#F6F4EF}
-  #splash{position:fixed;inset:0;background:#F6F4EF;z-index:10;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
-  #splash.hide{opacity:0;pointer-events:none;visibility:hidden;display:none}
+  html,body{margin:0;padding:0;height:100%;background:#F6F4EF;overscroll-behavior:none;touch-action:manipulation}
+  #app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#F6F4EF}
+  #splash{position:fixed;inset:0;background:#F6F4EF;z-index:2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:opacity .35s ease}
   .logo{width:88px;height:88px;border-radius:24px;background:#F8F6F1;border:1px solid #E7E3D9;color:#D9B45C;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .logo:before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;
     background:linear-gradient(90deg,transparent,#E8C87E,transparent)}
@@ -30,7 +33,7 @@
   .st{font-size:14px;color:#8A8478;font-weight:550;max-width:320px;line-height:1.55}
   #direct{display:none;margin-top:6px;height:50px;padding:0 28px;border-radius:99px;border:0;cursor:pointer;
     background:#14120E;color:#E8C87E;font-size:15px;font-weight:700;font-family:inherit;align-items:center}
-  #hint{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:none;
+  #hint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;display:none;
     background:#14120E;color:#F5F1E8;border-radius:18px;padding:15px 18px;font-size:14px;line-height:1.55;
     box-shadow:0 16px 36px rgba(20,18,14,.32)}
   #hint b{color:#E8C87E}
@@ -39,16 +42,12 @@
   html.dark .safeTop{background:#100D08}
   html.dark,html.dark body,html.dark #app,html.dark #splash{background:#100D08}
   html.dark .nm{color:#F2EDE3}
-  @media (prefers-color-scheme:dark){
-    html,body,#app,#splash{background:#100D08}
-    .nm{color:#F2EDE3}
-  }
 </style>
 </head>
 <body>
 <div class="safeTop"></div>
 <iframe id="app" title="Chi tiêu"
-  src="https://script.google.com/macros/s/AKfycbzHa_EjJKBU19Zguit6f59v995BuANcir5vApRF_SqBVyiPuGp10mhw2tLVuATpmQbEXQ/exec?v=17"
+  src="https://script.google.com/macros/s/AKfycbzHa_EjJKBU19Zguit6f59v995BuANcir5vApRF_SqBVyiPuGp10mhw2tLVuATpmQbEXQ/exec?v=18"
   allow="clipboard-write"></iframe>
 
 <div id="splash">
@@ -60,7 +59,7 @@
 
 <div id="hint">
   <button id="hintClose" aria-label="Đóng">✕</button>
-  Thêm vào Màn hình chính: bấm <b>Chia sẻ</b> ở thanh dưới Safari rồi chọn <b>Thêm vào Màn hình chính</b>.
+  <b>Cài như app:</b> bấm nút <b>Chia sẻ</b> ở thanh dưới Safari → <b>Thêm vào Màn hình chính</b> → <b>Thêm</b>. Sau đó mở bằng biểu tượng “Chi tiêu” ngoài màn hình chính, app chạy toàn màn hình.
 </div>
 
 <script>
@@ -68,38 +67,36 @@
   var splash=document.getElementById('splash'), state=document.getElementById('splashState'),
       direct=document.getElementById('direct'), frame=document.getElementById('app'), loaded=false;
   direct.onclick=function(){ location.href=APP_URL; };
-  frame.addEventListener('load',function(){
-    loaded=true;
-    setTimeout(function(){ splash.classList.add('hide'); },450);
-  });
+  var hidden=false;
+  function hide(){ if(hidden||!splash.parentNode) return; hidden=true; loaded=true;
+    splash.style.pointerEvents='none'; splash.style.opacity='0';
+    setTimeout(function(){ if(splash.parentNode) splash.remove(); },400); }
+  /* Chi go man cho khi app bao san sang (ctcn-app-ready), khong go theo
+     su kien load cua iframe — luc do app con dang kiem tra dang nhap.
+     Phong ho mang hong/app khong bao duoc: 10 giay tu go (nhu VTM). */
+  setTimeout(hide,10000);
   setTimeout(function(){
     if(!loaded){
       state.textContent='Mở hơi lâu. Nếu màn hình vẫn trắng, bấm nút dưới để mở trực tiếp.';
       direct.style.display='inline-flex';
     }
   },7000);
-  setTimeout(function(){
-    if(loaded) splash.classList.add('hide');
-  },12000);
 
 
-  var standalone = window.navigator.standalone===true ||
-    (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  var isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-  if(isIOS && !standalone && !localStorage.getItem('ctcn-hint-off')){
-    setTimeout(function(){ document.getElementById('hint').style.display='block'; },2600);
-  }
-  document.getElementById('hintClose').onclick=function(){
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(isIOS && !standalone && !localStorage.getItem('ctcn-hint-off')) document.getElementById('hint').style.display='block';
+  document.getElementById('hintClose').addEventListener('click',function(){
     document.getElementById('hint').style.display='none';
-    try{ localStorage.setItem('ctcn-hint-off','1'); }catch(e){}
-  };
+    try{localStorage.setItem('ctcn-hint-off','1');}catch(e){}
+  });
 
 
   /* ---- cầu token phiên nhớ đăng nhập (như Vườn thảo mộc) ---- */
   var appSource=null, appOrigin='';
-  function ckSet(k,v){ document.cookie=k+'='+encodeURIComponent(v)+';max-age='+(180*24*3600)+';path=/;SameSite=Lax'; }
+  function ckSet(k,v){ document.cookie=k+'='+encodeURIComponent(v)+';max-age='+(180*24*3600)+';path=/;SameSite=Lax;Secure'; }
   function ckGet(k){ var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)')); return m?decodeURIComponent(m[1]):''; }
-  function ckDel(k){ document.cookie=k+'=;max-age=0;path=/;SameSite=Lax'; }
+  function ckDel(k){ document.cookie=k+'=;max-age=0;path=/;SameSite=Lax;Secure'; }
   function storedToken(){
     var t='';
     try{ t=localStorage.getItem('ctcn-token')||''; }catch(e){}
@@ -120,22 +117,20 @@
       try{ localStorage.removeItem('ctcn-token'); }catch(err){}
       ckDel('ctcn-token');
     } else if(d.type==='ctcn-theme'){
-      try{ localStorage.setItem('ctcn-theme',d.theme); }catch(err){}
-      document.documentElement.classList.toggle('dark',d.theme==='dark');
+      var dark=d.theme==='dark';
+      document.documentElement.classList.toggle('dark',dark);
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.removeAttribute('media');m.setAttribute('content',dark?'#100D08':'#F6F4EF');});
+      try{ localStorage.setItem('ctcn-theme',dark?'dark':'light'); }catch(err){}
     } else if(d.type==='ctcn-app-ready'){
-      splash.classList.add('hide');
+      hide(); /* app da vao / da hien form: go man cho duy nhat, mo dan */
     }
   });
-  document.addEventListener('gesturestart',function(e){ e.preventDefault(); });
-  document.addEventListener('touchmove',function(e){
-    if(e.touches && e.touches.length>1) e.preventDefault();
-  },{passive:false});
-  var lastTap=0;
-  document.addEventListener('touchend',function(e){
-    var now=Date.now();
-    if(now-lastTap<320) e.preventDefault();
-    lastTap=now;
-  },{passive:false});
+  /* Chan thu phong trang boc: meta viewport cua trang ngoai chi phoi zoom iOS,
+     iframe Apps Script khong tu chan duoc (nhu VTM). */
+  ['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+  document.addEventListener('touchstart',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+  document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
 </script>
 </body>
 </html>
