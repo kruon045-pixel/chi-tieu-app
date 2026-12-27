@@ -130,17 +130,20 @@
       var standalone2 = window.navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches;
       var portrait = window.innerHeight >= window.innerWidth;
       var target = Math.max(window.innerHeight, (window.screen&&screen.height)||0);
-      if(standalone2 && portrait && target>window.innerHeight && target-window.innerHeight<=160){
+      if(standalone2 && portrait && target-window.innerHeight<=200){
         document.documentElement.style.height=target+'px';
         document.body.style.height=target+'px';
-        f.style.height=target+'px';
+        f.style.height=target+'px'; f.style.bottom='auto';
       } else {
-        document.documentElement.style.height=''; document.body.style.height=''; f.style.height='';
+        document.documentElement.style.height=''; document.body.style.height=''; f.style.height=''; f.style.bottom='';
       }
     }catch(e){}
   }
   fitHeight();
+  [60,250,600,1200,2500].forEach(function(ms){ setTimeout(fitHeight,ms); });
   window.addEventListener('resize',fitHeight);
+  window.addEventListener('pageshow',fitHeight);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) fitHeight(); });
   window.addEventListener('orientationchange',function(){ setTimeout(fitHeight,60); setTimeout(fitHeight,350); });
   var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
