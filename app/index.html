@@ -38,6 +38,17 @@
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="splash-dark-1290x2796.png?v=20">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="splash-light-1320x2868.png?v=20">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="splash-dark-1320x2868.png?v=20">
+<script>/* Ep chieu cao toan man hinh ngay truoc khi ve (standalone doc) */
+(function(){try{
+ var st=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ if(!st)return;
+ var w=window.innerWidth||screen.width, map={390:844,393:852,402:874,414:896,428:926,430:932,440:956};
+ var target=Math.max(screen.height||0,map[w]||0,window.innerHeight||0);
+ if(window.innerHeight>window.innerWidth||target>window.innerWidth){
+  document.documentElement.classList.add('fullh');
+  document.documentElement.style.setProperty('--full-h',target+'px');
+ }
+}catch(e){}})();</script>
 <style>
   html,body{margin:0;padding:0;height:100%;background:#F6F4EF;overscroll-behavior:none;touch-action:manipulation}
   #app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#F6F4EF}
@@ -55,6 +66,8 @@
   #safeTop716{top:0;height:calc(env(safe-area-inset-top) + 20px)}
   #safeBot716{bottom:0;height:env(safe-area-inset-bottom)}
   html.dark .safe716{background:#100D08}
+  html.fullh,html.fullh body{height:var(--full-h)!important}
+  html.fullh #app,html.fullh #loading{height:var(--full-h)!important;bottom:auto!important}
   html.dark #hint{background:#191C22;color:#F3F5F7;border:1px solid #2E333D}html.dark #hint b{color:#E8C87E}
 </style>
 </head>
@@ -84,7 +97,7 @@
        Apps Script/googleusercontent; tra loi dung origin do. */
     if(e.source===window) return;
     if(!/^https:\/\/(script\.google\.com|([a-z0-9-]+\.)?googleusercontent\.com)$/.test(e.origin)) return;
-    var d=e.data||{};
+    var d=e.data||{}; window.__appSource=e.source; window.__appOrigin=e.origin;
     if(d.type==='ctcn-token-get'){
       var t='',u=null;
       try{ t=localStorage.getItem('ctcn-token')||''; u=JSON.parse(localStorage.getItem('ctcn-user')||'null'); }catch(err){}
@@ -103,7 +116,8 @@
       document.documentElement.classList.toggle('dark',dark709);
       document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.removeAttribute('media');m.setAttribute('content',dark709?'#100D08':'#F6F4EF');});
       try{ localStorage.setItem('ctcn-theme',dark709?'dark':'light'); }catch(err){}
-    } else if(d.type==='ctcn-app-ready'){
+    } else if(d.type==='ctcn-viewport-get'){ fitHeight();
+    } else if(d.type==='ctcn-app-ready'){ fitHeight();
       hide(); /* app da vao / da hien form: go man cho duy nhat, mo dan */
     } else if(d.type==='ctcn-snap-set' && typeof d.snap==='string' && d.snap.length<1500000){
       try{ localStorage.setItem('ctcn-snap',d.snap); }catch(err){}
@@ -129,12 +143,20 @@
     try{
       var standalone2 = window.navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches;
       var portrait = window.innerHeight >= window.innerWidth;
-      var target = Math.max(window.innerHeight, (window.screen&&screen.height)||0);
-      if(standalone2 && portrait && target-window.innerHeight<=200){
+      var map={390:844,393:852,402:874,414:896,428:926,430:932,440:956};
+      var target = Math.max(window.innerHeight, (window.screen&&screen.height)||0, map[window.innerWidth]||0);
+      if(standalone2 && portrait){
+        document.documentElement.classList.add('fullh');
+        document.documentElement.style.setProperty('--full-h',target+'px');
         document.documentElement.style.height=target+'px';
         document.body.style.height=target+'px';
-        f.style.height=target+'px'; f.style.bottom='auto';
+        f.style.height=target+'px'; f.style.bottom='auto'; f.style.top='0'; f.style.left='0'; f.style.width='100%';
+        var delta=Math.max(0,Math.min(220,target-window.innerHeight));
+        if(window.__appSource&&window.__appOrigin){
+          try{window.__appSource.postMessage({type:'ctcn-viewport',height:target,visible:window.innerHeight,delta:delta},window.__appOrigin);}catch(e){}
+        }
       } else {
+        document.documentElement.classList.remove('fullh');
         document.documentElement.style.height=''; document.body.style.height=''; f.style.height=''; f.style.bottom='';
       }
     }catch(e){}
