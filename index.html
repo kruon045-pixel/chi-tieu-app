@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Chi tiêu</title>
 <meta name="description" content="Quản lý thu chi cá nhân">
-<link rel="manifest" href="manifest.webmanifest?v=32">
+<link rel="manifest" href="manifest.webmanifest?v=35">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="dns-prefetch" href="https://script.google.com">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100D08">
-<script>/* Status-bar default + theme-color khop nen app sang/toi ngay tu khung dau */
+<script>/* v709 tai tho trang boc cung tong tuyet doi voi app */
 (function(){try{var t=localStorage.getItem('ctcn-theme');var d=t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.removeAttribute('media');m.setAttribute('content',d?'#100D08':'#F6F4EF');});}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chi tiêu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-v3-180.png?v=32">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-v3-192.png?v=32">
+<link rel="apple-touctcn-icon" sizes="180x180" href="icon-v3-180.png?v=35">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-v3-192.png?v=35">
 <style>
-  html,body{margin:0;padding:0;height:100%;background:#F6F4EF;overscroll-behavior:none;touch-action:manipulation}
+  html,body{margin:0;padding:0;height:100%;background:#F6F4EF;overscroll-behavior:none;touctcn-action:manipulation}
   #app{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#F6F4EF}
-  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F6F4EF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#171512;z-index:2;}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F6F4EF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#171512;z-index:2;transition:opacity .35s ease}
   #loading img{width:88px;height:88px;border-radius:22px}
   #loading .name{font-size:20px;font-weight:700}
   #loading .spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(176,138,62,.25);border-top-color:#B08A3E;animation:s .8s linear infinite}
@@ -31,13 +31,17 @@
   #hint button{float:right;background:transparent;border:0;color:#fff;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer}
   html.dark,html.dark body,html.dark #app,html.dark #loading{background:#100D08}
   html.dark #loading{color:#F3F5F7}html.dark #loading .spin{border-color:rgba(232,200,126,.25);border-top-color:#E8C87E}
-  #safeProbe{position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
+  .safe716{position:fixed;left:0;right:0;z-index:4;pointer-events:none;background:#F6F4EF}
+  #safeTop716{top:0;height:env(safe-area-inset-top)}
+  #safeBot716{bottom:0;height:env(safe-area-inset-bottom)}
+  html.dark .safe716{background:#100D08}
   html.dark #hint{background:#191C22;color:#F3F5F7;border:1px solid #2E333D}html.dark #hint b{color:#E8C87E}
 </style>
 </head>
 <body>
-<div id="safeProbe"></div><div id="loading"><img src="icon-v3-192.png?v=32" alt=""><div class="name">Chi tiêu</div><div class="spin"></div></div>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbzHa_EjJKBU19Zguit6f59v995BuANcir5vApRF_SqBVyiPuGp10mhw2tLVuATpmQbEXQ/exec?boc=33" title="Chi tiêu" allow="clipboard-write"></iframe>
+<div class="safe716" id="safeTop716"></div><!-- v726 bo dai day de khong de cat vien menu -->
+<div id="loading"><img src="icon-v3-192.png?v=35" alt=""><div class="name">Chi tiêu</div><div class="spin"></div></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzhZkqV5XWxdOiX_VeqnYlYfpRF5Uu4K2_jIqD-rdcezQtp5-oEJvyPwvGyxA5p0Skv/exec?boc=35" title="Chi tiêu" allow="clipboard-write"></iframe>
 <div id="hint"><button type="button" id="hintClose" aria-label="Đóng">×</button>
 <b>Cài như app:</b> bấm nút <b>Chia sẻ</b> ở thanh dưới Safari → <b>Thêm vào Màn hình chính</b> → <b>Thêm</b>. Sau đó mở bằng biểu tượng “Chi tiêu” ngoài màn hình chính, app chạy toàn màn hình.</div>
 <script>
@@ -60,7 +64,7 @@
        Apps Script/googleusercontent; tra loi dung origin do. */
     if(e.source===window) return;
     if(!/^https:\/\/(script\.google\.com|([a-z0-9-]+\.)?googleusercontent\.com)$/.test(e.origin)) return;
-    var d=e.data||{}; window.__appSource=e.source; window.__appOrigin=e.origin;
+    var d=e.data||{};
     if(d.type==='ctcn-token-get'){
       var t='',u=null;
       try{ t=localStorage.getItem('ctcn-token')||''; u=JSON.parse(localStorage.getItem('ctcn-user')||'null'); }catch(err){}
@@ -75,12 +79,11 @@
       ckSet('ctcn-token',d.token); if(d.user) ckSet('ctcn-user',JSON.stringify(d.user));
       e.source.postMessage({type:'ctcn-token-saved',id:d.id||''},e.origin);
     } else if(d.type==='ctcn-theme'){
-      var dark709=d.dark!==undefined?!!d.dark:d.theme==='dark';
+      var dark709=!!d.dark;
       document.documentElement.classList.toggle('dark',dark709);
       document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.removeAttribute('media');m.setAttribute('content',dark709?'#100D08':'#F6F4EF');});
       try{ localStorage.setItem('ctcn-theme',dark709?'dark':'light'); }catch(err){}
-    } else if(d.type==='ctcn-viewport-get'){ fitHeight();
-    } else if(d.type==='ctcn-app-ready'){ fitHeight();
+    } else if(d.type==='ctcn-app-ready'){
       hide(); /* app da vao / da hien form: go man cho duy nhat, mo dan */
     } else if(d.type==='ctcn-snap-set' && typeof d.snap==='string' && d.snap.length<1500000){
       try{ localStorage.setItem('ctcn-snap',d.snap); }catch(err){}
@@ -91,34 +94,12 @@
   });
   var hidden=false;
   function hide(){ if(hidden||!l.parentNode) return; hidden=true;
-    l.remove(); }
+    l.style.pointerEvents='none'; l.style.opacity='0';
+    setTimeout(function(){ if(l.parentNode) l.remove(); },400); }
   /* Chi go man cho khi app bao san sang (ctcn-app-ready), khong go theo
      su kien load cua iframe — luc do app con dang kiem tra dang nhap.
      Phong ho mang hong/app khong bao duoc: 10 giay tu go. */
   setTimeout(hide,10000);
-
-  /* Khong ep chieu cao iframe: chi 100%/100dvh nhu Vuon thao moc.
-     Ep iframe cao hon vung nhin thay nghi lam lop fixed (thanh tieu de)
-     bi nhoe tren iOS standalone. Chi do phan hut va gui delta de app
-     neo menu cach day vung nhin thay dung 24px. */
-  function fitHeight(){
-    try{
-      var standalone2 = window.navigator.standalone===true || window.matchMedia('(display-mode: standalone)').matches;
-      var portrait = window.innerHeight >= window.innerWidth;
-      var map={390:844,393:852,402:874,414:896,428:926,430:932,440:956};
-      var target = Math.max(window.innerHeight, (window.screen&&screen.height)||0, map[window.innerWidth]||0);
-      var delta = (standalone2 && portrait) ? Math.max(0,Math.min(220,target-window.innerHeight)) : 0;
-      if(window.__appSource&&window.__appOrigin){
-        try{window.__appSource.postMessage({type:'ctcn-viewport',height:window.innerHeight,visible:window.innerHeight,delta:delta,safeTop:Math.round(document.getElementById('safeProbe').getBoundingClientRect().height)},window.__appOrigin);}catch(e){}
-      }
-    }catch(e){}
-  }
-  fitHeight();
-  [60,250,600,1200,2500].forEach(function(ms){ setTimeout(fitHeight,ms); });
-  window.addEventListener('resize',fitHeight);
-  window.addEventListener('pageshow',fitHeight);
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden) fitHeight(); });
-  window.addEventListener('orientationchange',function(){ setTimeout(fitHeight,60); setTimeout(fitHeight,350); });
   var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   if(isIOS && !standalone && !localStorage.getItem('ctcn-ios-hint-off')) document.getElementById('hint').style.display='block';
