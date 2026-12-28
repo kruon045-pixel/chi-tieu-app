@@ -63,7 +63,7 @@
   html.dark,html.dark body,html.dark #app,html.dark #loading{background:#100D08}
   html.dark #loading{color:#F3F5F7}html.dark #loading .spin{border-color:rgba(232,200,126,.25);border-top-color:#E8C87E}
   .safe716{position:fixed;left:0;right:0;z-index:4;pointer-events:none;background:#F6F4EF}
-  #safeTop716{top:0;height:env(safe-area-inset-top)}
+  #safeTop716{top:0;height:calc(env(safe-area-inset-top) + 8px)}
   #safeBot716{bottom:0;height:env(safe-area-inset-bottom)}
   html.dark .safe716{background:#100D08}
   html.fullh,html.fullh body{height:var(--full-h)!important}
@@ -153,12 +153,12 @@
         f.style.height=target+'px'; f.style.bottom='auto'; f.style.top='0'; f.style.left='0'; f.style.width='100%';
         var delta=Math.max(0,Math.min(220,target-window.innerHeight));
         if(window.__appSource&&window.__appOrigin){
-          var stEl=document.getElementById('safeTop716');var safeTop=stEl?Math.round(stEl.getBoundingClientRect().height):0;try{window.__appSource.postMessage({type:'ctcn-viewport',height:target,visible:window.innerHeight,delta:delta,safeTop:safeTop},window.__appOrigin);}catch(e){}
+          var stEl=document.getElementById('safeTop716');var safeTop=stEl?Math.max(0,Math.round(stEl.getBoundingClientRect().height)-8):0;try{window.__appSource.postMessage({type:'ctcn-viewport',height:target,visible:window.innerHeight,delta:delta,safeTop:safeTop},window.__appOrigin);}catch(e){}
         }
       } else {
         document.documentElement.classList.remove('fullh');
         document.documentElement.style.height=''; document.body.style.height=''; f.style.height=''; f.style.bottom='';
-        var stEl2=document.getElementById('safeTop716');var safeTop2=stEl2?Math.round(stEl2.getBoundingClientRect().height):0;
+        var stEl2=document.getElementById('safeTop716');var safeTop2=stEl2?Math.max(0,Math.round(stEl2.getBoundingClientRect().height)-8):0;
         if(window.__appSource&&window.__appOrigin){
           try{window.__appSource.postMessage({type:'ctcn-viewport',height:window.innerHeight,visible:window.innerHeight,delta:0,safeTop:safeTop2},window.__appOrigin);}catch(e){}
         }
